@@ -1,0 +1,13 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/flutter/build/archives/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/flutter/build/archives/BUILD.gn
+@@ -172,7 +172,7 @@ if (build_engine_artifacts) {
+   }
+ }
+ 
+-if (host_os == "linux" || host_os == "win") {
++if (host_os == "linux" || host_os == "freebsd" || host_os == "win") {
+   group("embedder") {
+     deps = [ "//flutter/shell/platform/embedder:embedder-archive" ]
+   }

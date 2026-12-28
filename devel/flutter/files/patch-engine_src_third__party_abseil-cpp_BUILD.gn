@@ -1,0 +1,15 @@
+Silence -Wimplicit-int-conversion on FreeBSD
+
+--- engine/src/third_party/abseil-cpp/BUILD.gn.orig	2026-07-22 07:40:45 UTC
++++ engine/src/third_party/abseil-cpp/BUILD.gn
+@@ -240,6 +240,10 @@ config("absl_default_cflags_cc") {
+       "-Wstring-conversion",
+       "-Wbitfield-enum-conversion",
+     ]
++    if (current_os == "freebsd") {
++      # int_fast8_t is an int, which cctz stores in int_least8_t.
++      cflags_cc += [ "-Wno-implicit-int-conversion" ]
++    }
+   }
+ }
+ 

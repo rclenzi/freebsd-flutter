@@ -1,0 +1,7 @@
+TIMESTAMP = 1798473872
+SHA256 (flutter-3.50.4/flutter-3.50.4-src.tar.xz) = 6886a48a14011d594ca84296a250eebd2ae2ce3f0fb8a58ce373ff80e539613f
+SIZE (flutter-3.50.4/flutter-3.50.4-src.tar.xz) = 112408792
+SHA256 (flutter-3.50.4/fonts.zip) = e56fa8e9bb4589fde964be3de451f3e5b251e4a1eafb1dc98d94add034dd5a86
+SIZE (flutter-3.50.4/fonts.zip) = 2306678
+SHA256 (flutter-3.50.4/gradle-wrapper.tgz) = 31e9428baf1a2b2f485f1110c5899f852649b33d46a2e9b07f9d17752d50190a
+SIZE (flutter-3.50.4/gradle-wrapper.tgz) = 55913

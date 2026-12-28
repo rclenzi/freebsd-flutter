@@ -1,0 +1,140 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/build/toolchain/linux/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/build/toolchain/linux/BUILD.gn
+@@ -10,6 +10,11 @@ import("//build/toolchain/toolchain.gni")
+ 
+ declare_args() {
+   toolchain_prefix = ""
++
++  # Directory holding clang and the llvm-* tools when building on FreeBSD.
++  # The base system provides them in /usr/bin; a newer toolchain from ports
++  # can be selected with e.g. "/usr/local/llvm21/bin".
++  freebsd_clang_dir = "/usr/bin"
+ }
+ 
+ if (use_rbe) {
+@@ -33,7 +38,9 @@ if (use_rbe) {
+   link_prefix = ""
+ }
+ 
+-if (host_cpu == "arm64") {
++if (host_os == "freebsd") {
++  rebased_clang_dir = freebsd_clang_dir
++} else if (host_cpu == "arm64") {
+   rebased_clang_dir =
+       rebase_path("$buildtools_path/linux-arm64/clang/bin", root_build_dir)
+ } else {
+@@ -41,6 +48,14 @@ if (host_cpu == "arm64") {
+       rebase_path("$buildtools_path/linux-x64/clang/bin", root_build_dir)
+ }
+ 
++# The toolchains in this file also build for FreeBSD, which is a variant of
++# Linux (see //build/config/BUILDCONFIG.gn).
++if (host_os == "freebsd") {
++  linux_toolchain_os = "freebsd"
++} else {
++  linux_toolchain_os = "linux"
++}
++
+ gcc_toolchain("arm") {
+   prefix = "arm-linux-gnueabihf-"
+   if (toolchain_prefix != "") {
+@@ -58,7 +73,7 @@ gcc_toolchain("arm") {
+   strip = "${prefix}strip"
+ 
+   toolchain_cpu = "arm"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = false
+ }
+ 
+@@ -75,7 +90,7 @@ gcc_toolchain("clang_arm") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "arm"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }
+ 
+@@ -96,7 +111,7 @@ gcc_toolchain("arm64") {
+   strip = "${prefix}strip"
+ 
+   toolchain_cpu = "arm64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = false
+ }
+ 
+@@ -113,7 +128,7 @@ gcc_toolchain("clang_arm64") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "arm64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }
+ 
+@@ -130,7 +145,7 @@ gcc_toolchain("clang_x86") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "x86"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }
+ 
+@@ -147,7 +162,7 @@ gcc_toolchain("clang_x64") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "x64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }
+ 
+@@ -164,7 +179,7 @@ gcc_toolchain("x64") {
+   strip = "${prefix}strip"
+ 
+   toolchain_cpu = "x64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = false
+ }
+ 
+@@ -185,7 +200,7 @@ gcc_toolchain("riscv32") {
+   strip = "${prefix}strip"
+ 
+   toolchain_cpu = "riscv32"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = false
+ }
+ 
+@@ -202,7 +217,7 @@ gcc_toolchain("clang_riscv32") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "riscv32"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }
+ 
+@@ -223,7 +238,7 @@ gcc_toolchain("riscv64") {
+   strip = "${prefix}strip"
+ 
+   toolchain_cpu = "riscv64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = false
+ }
+ 
+@@ -240,6 +255,6 @@ gcc_toolchain("clang_riscv64") {
+   llvm_objcopy = "${prefix}/llvm-objcopy"
+ 
+   toolchain_cpu = "riscv64"
+-  toolchain_os = "linux"
++  toolchain_os = linux_toolchain_os
+   is_clang = true
+ }

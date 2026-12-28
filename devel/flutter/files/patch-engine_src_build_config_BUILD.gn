@@ -1,0 +1,15 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/build/config/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/build/config/BUILD.gn
+@@ -148,6 +148,10 @@ config("default_libs") {
+     ]
+   } else if (is_linux) {
+     libs = [ "dl" ]
++    if (current_os == "freebsd") {
++      # backtrace(3) is not part of libc.
++      libs += [ "execinfo" ]
++    }
+   }
+ }
+ 

@@ -1,0 +1,12 @@
+Move the ProcessSignal translation into a header
+
+--- engine/src/flutter/third_party/dart/runtime/bin/io_impl_sources.gni.orig	2026-12-15 08:00:34 UTC
++++ engine/src/flutter/third_party/dart/runtime/bin/io_impl_sources.gni
+@@ -51,6 +51,7 @@ io_impl_sources = [
+   "process_fuchsia.cc",
+   "process_linux.cc",
+   "process_macos.cc",
++  "process_signal_map.h",
+   "process_win.cc",
+   "reference_counting.h",
+   "root_certificates_unsupported.cc",

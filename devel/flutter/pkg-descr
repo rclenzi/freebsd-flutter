@@ -1,0 +1,8 @@
+Flutter is a framework to build natively compiled, multi-platform
+applications from a single codebase written in Dart.
+
+This package is the complete SDK: the framework, the flutter command and the
+engine for debug, profile and release builds, with hot reload.  It builds
+applications for the FreeBSD desktop with GTK, using the support that Flutter
+has for Linux: FreeBSD applications have a linux directory and are built with
+"flutter build linux".  Building for the web, Android or iOS is not supported.

@@ -1,0 +1,13 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/build/config/clang/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/build/config/clang/BUILD.gn
+@@ -30,7 +30,7 @@ group("llvm-symbolizer_data") {
+     data = [ "$buildtools_path/windows-x64/bin/llvm-symbolizer.exe" ]
+   } else if (is_mac) {
+     data = [ "$buildtools_path/mac-${host_cpu}/clang/bin/llvm-symbolizer" ]
+-  } else if (is_linux) {
++  } else if (is_linux && current_os != "freebsd") {
+     data = [ "$buildtools_path/linux-${host_cpu}/clang/bin/llvm-symbolizer" ]
+   }
+ }

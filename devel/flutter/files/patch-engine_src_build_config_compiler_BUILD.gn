@@ -1,0 +1,45 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/build/config/compiler/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/build/config/compiler/BUILD.gn
+@@ -23,6 +23,9 @@ import("//build/toolchain/toolchain.gni")
+ import("//build/toolchain/wasm.gni")
+ 
+ declare_args() {
++  # Where the ports of FreeBSD are installed.
++  freebsd_localbase = "/usr/local"
++
+   # Normally, Android builds are lightly optimized, even for debug builds, to
+   # keep binary size down. Setting this flag to true disables such optimization
+   android_full_debug = false
+@@ -382,9 +385,19 @@ config("compiler") {
+       "-Wl,-z,now",
+       "-Wl,-z,relro",
+     ]
+-    if (!using_sanitizer) {
++
++    # On FreeBSD, environ is defined by crt1.o and not by libc, so shared
++    # libraries that use it always have an undefined symbol.
++    if (!using_sanitizer && current_os != "freebsd") {
+       ldflags += [ "-Wl,-z,defs" ]
+     }
++
++    # Ports are outside of the default search path.  Search them last, for
++    # their headers not to replace those of the bundled libraries.
++    if (current_os == "freebsd") {
++      cflags += [ "-idirafter${freebsd_localbase}/include" ]
++      ldflags += [ "-L${freebsd_localbase}/lib" ]
++    }
+   }
+ 
+   if (is_qnx) {
+@@ -680,7 +693,8 @@ config("runtime_library") {
+   # We compile our own libc++ on all Linux targets except i386 (for
+   # gen_snapshot) where this is not supported.
+   if (is_linux) {
+-    if (!use_flutter_cxx) {
++    # libc++ is the system C++ library on FreeBSD.
++    if (!use_flutter_cxx && current_os != "freebsd") {
+       cflags_cc += [ "-stdlib=libstdc++" ]
+       ldflags += [ "-stdlib=libstdc++" ]
+       libs += [ "gcc" ]

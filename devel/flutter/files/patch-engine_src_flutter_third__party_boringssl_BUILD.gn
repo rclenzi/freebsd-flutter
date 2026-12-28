@@ -1,0 +1,16 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/flutter/third_party/boringssl/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/flutter/third_party/boringssl/BUILD.gn
+@@ -34,7 +34,10 @@ config("internal_config") {
+     "OPENSSL_SMALL",
+     "OPENSSL_STATIC_ARMCAP",
+   ]
+-  if (is_posix) {
++  # Like BoringSSL's CMake build, don't set this on FreeBSD, where it hides
++  # interfaces BoringSSL uses (getentropy, MAP_ANONYMOUS, INHERIT_ZERO). See
++  # https://crbug.com/boringssl/471.
++  if (is_posix && current_os != "freebsd") {
+     defines += [ "_XOPEN_SOURCE=700" ]
+   }
+ }

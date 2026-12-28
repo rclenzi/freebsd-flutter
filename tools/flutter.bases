@@ -1,0 +1,7 @@
+# Repositories of the Flutter checkout and their upstream revisions (DEPS).
+. fd84ba6db81a704a5cc59ea539c3ecc244c930b3
+engine/src/flutter/third_party/angle a8d74ca3e5e9e4ffa241330ceedcbe302443e472
+engine/src/flutter/third_party/dart d3a238dfe09ec01d7a421364e6bca21e8d677ad3
+engine/src/flutter/third_party/skia 0e5d8d1be81b22f5529a41cf4810dd89b63527ba
+engine/src/flutter/third_party/swiftshader 1be9f83618f8ba258431c0c13d7a083eb193df11
+engine/src/third_party/abseil-cpp ff6e8ce3e932c16cebd1611c8fc42c45080a0e55

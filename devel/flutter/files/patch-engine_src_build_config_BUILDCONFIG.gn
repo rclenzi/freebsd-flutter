@@ -1,0 +1,43 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/build/config/BUILDCONFIG.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/build/config/BUILDCONFIG.gn
+@@ -141,12 +141,14 @@ declare_args() {
+   is_minimal_linux = false
+ 
+   # Whether we're a traditional desktop unix.
+-  is_desktop_linux = current_os == "linux" && current_os != "chromeos"
++  is_desktop_linux = (current_os == "linux" && current_os != "chromeos") ||
++                     current_os == "freebsd"
+ 
+   # Set to true when compiling with the Clang compiler. Typically this is used
+   # to configure warnings.
+   is_clang = current_os == "mac" || current_os == "ios" ||
+-             current_os == "linux" || current_os == "chromeos"
++             current_os == "linux" || current_os == "chromeos" ||
++             current_os == "freebsd"
+ 
+   # Compile for Address Sanitizer to find memory bugs.
+   is_asan = false
+@@ -274,7 +276,9 @@ if (current_os == "win") {
+   is_win = false
+   is_wasm = false
+   is_qnx = false
+-} else if (current_os == "linux") {
++} else if (current_os == "linux" || current_os == "freebsd") {
++  # FreeBSD is built as a variant of Linux, like in the Dart SDK.  Use
++  # current_os == "freebsd" where the two differ.
+   is_android = false
+   is_chromeos = false
+   is_fuchsia = false
+@@ -358,7 +362,9 @@ if (!is_clang && using_sanitizer) {
+   is_clang = true
+ }
+ 
+-use_flutter_cxx = is_clang && (is_linux || is_android || is_mac || is_ios)
++# FreeBSD uses the libc++ of the base system.
++use_flutter_cxx = is_clang && current_os != "freebsd" &&
++                  (is_linux || is_android || is_mac || is_ios)
+ 
+ if (is_msan && !is_linux) {
+   assert(false, "Memory sanitizer is only available on Linux.")

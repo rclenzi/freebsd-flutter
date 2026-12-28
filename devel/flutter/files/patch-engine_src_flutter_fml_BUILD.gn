@@ -1,0 +1,21 @@
+[fml] Add a message loop with kqueue for FreeBSD
+
+--- engine/src/flutter/fml/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/flutter/fml/BUILD.gn
+@@ -190,7 +190,15 @@ source_set("fml") {
+     ]
+   }
+ 
+-  if (is_linux) {
++  if (current_os == "freebsd") {
++    sources += [
++      "platform/freebsd/message_loop_freebsd.cc",
++      "platform/freebsd/message_loop_freebsd.h",
++      "platform/freebsd/paths_freebsd.cc",
++      "platform/linux/timerfd.cc",
++      "platform/linux/timerfd.h",
++    ]
++  } else if (is_linux) {
+     sources += [
+       "platform/linux/message_loop_linux.cc",
+       "platform/linux/message_loop_linux.h",

@@ -1,0 +1,15 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/flutter/shell/platform/linux/BUILD.gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/flutter/shell/platform/linux/BUILD.gn
+@@ -372,8 +372,8 @@ zip_bundle("flutter_gtk") {
+   }
+   tmp_files += [
+     {
+-      source = "$root_build_dir/libflutter_${host_os}_gtk.so"
+-      destination = "libflutter_${host_os}_gtk.so"
++      source = "$root_build_dir/libflutter_linux_gtk.so"
++      destination = "libflutter_linux_gtk.so"
+     },
+     {
+       source = "$root_build_dir/gen_snapshot"

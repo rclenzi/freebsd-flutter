@@ -1,0 +1,40 @@
+build: build the engine on FreeBSD as a variant of Linux
+
+--- engine/src/flutter/tools/gn.orig	2026-12-18 23:50:26 UTC
++++ engine/src/flutter/tools/gn
+@@ -135,6 +135,8 @@ def get_host_os():
+     return 'win'
+   if sys.platform == 'darwin':
+     return 'mac'
++  if sys.platform.startswith('freebsd'):
++    return 'freebsd'
+   return 'linux'
+ 
+ 
+@@ -159,7 +161,7 @@ def get_host_cpu():
+   machine = platform.machine()
+   if machine in ['aarch64', 'arm64', 'ARM64']:
+     return 'arm64'
+-  if machine in ['x86_64', 'AMD64', 'x64']:
++  if machine in ['x86_64', 'amd64', 'AMD64', 'x64']:
+     return 'x64'
+   if machine in ['i686', 'i386', 'x86']:
+     return 'x86'
+@@ -396,6 +398,8 @@ def get_total_memory():
+       return int(subprocess.check_output(['sysctl', '-n', 'hw.memsize']))
+     except:  # pylint: disable=bare-except
+       return 0
++  if sys.platform.startswith('freebsd'):
++    return int(subprocess.check_output(['sysctl', '-n', 'hw.physmem']))
+   return 0
+ 
+ 
+@@ -788,7 +792,7 @@ def to_gn_args(args):
+   if args.use_glfw_swiftshader:
+     if get_host_os() == 'mac':
+       gn_args['glfw_vulkan_library'] = r'\"libvulkan.dylib\"'
+-    elif get_host_os() == 'linux':
++    elif get_host_os() in ('linux', 'freebsd'):
+       gn_args['glfw_vulkan_library'] = r'\"libvulkan.so.1\"'
+ 
+   # ANGLE is exclusively used for:
