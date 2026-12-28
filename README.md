@@ -89,6 +89,8 @@ from Intel.
 The changes to the Dart sources inside the engine come from `lang/dart`, which
 the [BSD Dartboard](https://github.com/bsd-dartboard/dart-sdk-freebsd) project
 maintains.
+So do the choice of the compiler in `build/toolchain/linux/BUILD.gn` and the
+setting of BoringSSL for the engine.
 
 Some patches are changes of upstream that came after 3.50.4.  Their number is in
 the first lines of each patch.
